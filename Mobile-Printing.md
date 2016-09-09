@@ -34,8 +34,8 @@ Same example with XPML set of commands:
     PRINT 1,1
     <xpml></page></xpml><xpml><end/></xpml>
 
-Printing is done by sending these commands to printer. A developer simply can store these commands in an string and send these to printer using `sp.Write(COMMAND_SET_TO_SEND);` method of `SerialPort` class. This is not a flexible solution since each time contents of change, developer must apply these changes in code too.
-A better approach would be: parameterizing contents. Examine the following command set:
+Printing is done by sending these commands to printer. A developer simply can store these commands in an string and send these to printer using `sp.Write(COMMAND_SET_TO_SEND);` method of `SerialPort` class. This is not a flexible solution since each time contents change, developer must apply these changes in code too.
+A better approach would be: parameterize contents. Examine the following command set:
  
     ! 0 200 200 400 1
     LABEL
@@ -51,8 +51,8 @@ A better approach would be: parameterizing contents. Examine the following comma
     T 0 6 33 169 @message
     FORM
 
-As you might have noticed, we have replaced the base content e.g Hello World with a parameter: @message . Now we can push desired value to this param before print using `Replace` method: `sp.Write(COMMAND_SET_TO_SEND.Replace("@message","Hello World"));`
+As you might have noticed, we have replaced the base content e.g Hello World with a parameter: `@message`. Now we can push desired value to this param before print using `Replace` method: `sp.Write(COMMAND_SET_TO_SEND.Replace("@message","Hello World"));`
 
-Yet, this is not a flexible solution. Best solution for document flexibility would to store these command sets in a file, then before printing read contents of file into memory, replace parameters and then send the final data to printer.
+Yet, this is not a flexible solution. Best solution for document flexibility would to store these command sets in a file, then, before printing read contents of file into memory, replace parameters and then send the final data to printer.
 
 _Note: Mobile printers supports certain emulations e.g ESC/POS, CPCL, ZPL etc._
