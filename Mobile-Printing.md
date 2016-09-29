@@ -1,7 +1,7 @@
 
 #Mobile Printing
 
-Unlike desktop printing, mobile printing does not employ a driver. Users need to send specific print commands - e.g. Print Line, Print Barcode etc. - to Bluetooth Port of paired device. The following block is a an example of CPCL set of command to print _Hello World_:
+Unlike desktop printing, mobile printing does not employ a driver. Users need to send specific print commands - e.g. Print Line, Print Barcode etc. - to Bluetooth Port of paired device. The following block is a an example of CPCL set of commands to print _Hello World_:
 
     ! 0 200 200 400 1
     LABEL
@@ -53,6 +53,6 @@ A better approach would be: parameterize contents. Examine the following command
 
 As you might have noticed, we have replaced the base content e.g Hello World with a parameter: `@message`. Now we can push desired value to this param before print using `Replace` method: `sp.Write(COMMAND_SET_TO_SEND.Replace("@message","Hello World"));`
 
-Yet, this is not a flexible solution. Best solution for document flexibility would to store these command sets in a file, then, before printing read contents of file into memory, replace parameters and then send the final data to printer.
+Yet, this is not a flexible solution. Best solution for document flexibility would to store these command sets in a file, then, before printing read contents of file into memory, replace parameters and then send the final data to printer. This helper library does this for developer.
 
-_Note: Mobile printers supports certain emulations e.g ESC/POS, CPCL, ZPL etc._
+_Note: Mobile printers supports certain commands defined in one or more of ESC/POS, CPCL, ZPL etc. languages_
