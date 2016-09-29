@@ -15,7 +15,7 @@ For more details visit [Mobile Printing](https://github.com/raidensan/BTPrint/wi
 **Bluetooth SPP:**
 
     // BT SPP Printing
-    string filePath = @"Documens/PrintMe.prn";
+    string filePath = @"Documens/StaticPrintMe.prn";
     using(IWirelessPrinter printer = new BtSppPrinter("COM8"))
     {
         var fileInfo = new FileInfo(filePath);
@@ -25,7 +25,7 @@ For more details visit [Mobile Printing](https://github.com/raidensan/BTPrint/wi
 **Wireless TcpIp:**
 
     // Wireless TcpIp
-    string filePath = @"Documens/PrintMe.prn";
+    string filePath = @"Documens/StaticPrintMe.prn";
     using(IWirelessPrinter printer = new TcpIpPrinter("192.168.0.200", 9100))
     {
         var fileInfo = new FileInfo(filePath);
@@ -54,7 +54,7 @@ For more details visit [Mobile Printing](https://github.com/raidensan/BTPrint/wi
 **Bluetooth SPP:**
 
     // BT SPP Printing
-    string filePath = @"Documens/PrintMe.prn";
+    string filePath = @"Documens/ParameterizedPrintMe.prn";
     using(IWirelessPrinter printer = new BtSppPrinter("COM8"))
     {
         var fileInfo = new FileInfo(filePath);
@@ -68,7 +68,7 @@ For more details visit [Mobile Printing](https://github.com/raidensan/BTPrint/wi
 **Wireless TcpIp:**
 
     // Wireless TcpIp
-    string filePath = @"Documens/PrintMe.prn";
+    string filePath = @"Documens/ParameterizedPrintMe.prn";
     using(IWirelessPrinter printer = new TcpIpPrinter("192.168.0.200", 9100))
     {
         var fileInfo = new FileInfo(filePath);
